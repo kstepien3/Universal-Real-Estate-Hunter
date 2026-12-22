@@ -6,6 +6,28 @@ The changelog is maintained automatically by the release workflow.
 
 <!-- version list -->
 
+## v1.21.1 (2026-12-22)
+
+### Bug Fixes
+
+- **scrapers**: Extract Otodom photos from url-only image schema
+  ([`3232367`](https://github.com/kstepien3/Universal-Real-Estate-Hunter/commit/3232367e000756219f2ffdab3d65c74ccf0a3a0e))
+
+### Continuous Integration
+
+- Enable semantic-release tags and GHCR image publishing on the owner's fork
+  ([#2](https://github.com/kstepien3/Universal-Real-Estate-Hunter/pull/2),
+  [`f75decf`](https://github.com/kstepien3/Universal-Real-Estate-Hunter/commit/f75decf5a8a499ee77f28e93f5e4c9abcef4c19e))
+
+- **publish**: Push fork release images to the fork's own GHCR registry
+  ([#2](https://github.com/kstepien3/Universal-Real-Estate-Hunter/pull/2),
+  [`f75decf`](https://github.com/kstepien3/Universal-Real-Estate-Hunter/commit/f75decf5a8a499ee77f28e93f5e4c9abcef4c19e))
+
+- **release**: Cut semantic-release tags on the owner's fork too
+  ([#2](https://github.com/kstepien3/Universal-Real-Estate-Hunter/pull/2),
+  [`f75decf`](https://github.com/kstepien3/Universal-Real-Estate-Hunter/commit/f75decf5a8a499ee77f28e93f5e4c9abcef4c19e))
+
+
 ## v1.21.0 (2026-10-10)
 
 ### Bug Fixes
