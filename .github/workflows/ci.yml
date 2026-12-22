@@ -125,7 +125,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: [lint, test, docker]
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.repository == 'p-sternik/Universal-Real-Estate-Hunter'
+    # Cut versions in the project repo and the owner's fork (kstepien3);
+    # GHCR publish stays project-only (see publish job).
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && (github.repository == 'p-sternik/Universal-Real-Estate-Hunter' || github.repository == 'kstepien3/Universal-Real-Estate-Hunter')
     permissions:
       contents: write
     steps:
@@ -179,7 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: [release]
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && needs.release.outputs.released == 'true' && github.repository == 'p-sternik/Universal-Real-Estate-Hunter'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && needs.release.outputs.released == 'true' && (github.repository == 'p-sternik/Universal-Real-Estate-Hunter' || github.repository == 'kstepien3/Universal-Real-Estate-Hunter')
     permissions:
       contents: read
       packages: write
@@ -212,8 +214,9 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           # NOTE: GHCR wymaga małych liter — dlatego hardcoded lowercase,
-          # nie ${{ github.repository }} (ma wielkie litery).
-          images: ghcr.io/p-sternik/universal-real-estate-hunter
+          # nie ${{ github.repository }} (ma wielkie litery). Fork publikuje
+          # do własnego rejestru; repo projektu — do ghcr.io/p-sternik/...
+          images: ${{ github.repository == 'kstepien3/Universal-Real-Estate-Hunter' && 'ghcr.io/kstepien3/universal-real-estate-hunter' || 'ghcr.io/p-sternik/universal-real-estate-hunter' }}
           tags: |
             type=semver,pattern={{version}},value=${{ needs.release.outputs.version }}
             type=semver,pattern={{major}}.{{minor}},value=${{ needs.release.outputs.version }}
