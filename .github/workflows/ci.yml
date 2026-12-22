@@ -125,7 +125,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: [lint, test, docker]
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.repository == 'p-sternik/Universal-Real-Estate-Hunter'
+    # Cut versions in the project repo and the owner's fork (kstepien3);
+    # GHCR publish stays project-only (see publish job).
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && (github.repository == 'p-sternik/Universal-Real-Estate-Hunter' || github.repository == 'kstepien3/Universal-Real-Estate-Hunter')
     permissions:
       contents: write
     steps:
