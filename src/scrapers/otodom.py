@@ -25,6 +25,16 @@ from .base import BaseScraper
 OTODOM_BASE_URL = "https://www.otodom.pl/"
 
 
+def _best_image_url(img: dict[str, Any]) -> str | None:
+    """Pick the best available photo URL from an Otodom image object.
+
+    Legacy payloads carry `large`/`medium`/`thumbnail` keys; the current schema
+    (photos served from apollo.olxcdn.com) carries a single `url`. Legacy keys
+    take precedence for backward compatibility.
+    """
+    return img.get("large") or img.get("medium") or img.get("thumbnail") or img.get("url")
+
+
 class OtodomScraper(BaseScraper):
     """
     Otodom.pl Scraper:
@@ -263,7 +273,7 @@ class OtodomScraper(BaseScraper):
 
             # Images
             images = item.get("images", [])
-            main_image_url = images[0].get("large") or images[0].get("medium") if images else None
+            main_image_url = _best_image_url(images[0]) if images else None
             gallery_images: list[str] = []
             has_visualisations_from_meta = False
 
@@ -376,7 +386,7 @@ class OtodomScraper(BaseScraper):
                     # Collect images and check metadata
                     det_images = detail_data.get("images", [])
                     if det_images and not main_image_url:
-                        main_image_url = det_images[0].get("large") or det_images[0].get("medium")
+                        main_image_url = _best_image_url(det_images[0])
 
             # Finalize gallery images and inspect metadata for visualisations
             raw_imgs = (detail_data.get("images", []) if detail_data else []) or images
@@ -384,7 +394,7 @@ class OtodomScraper(BaseScraper):
             for img_obj in raw_imgs:
                 if not isinstance(img_obj, dict):
                     continue
-                u = img_obj.get("large") or img_obj.get("medium") or img_obj.get("thumbnail")
+                u = _best_image_url(img_obj)
                 if u and u not in gallery_images:
                     gallery_images.append(u)
                 meta_str = f"{u or ''} {img_obj.get('alt', '')} {img_obj.get('caption', '')} {img_obj.get('label', '')}".lower()
